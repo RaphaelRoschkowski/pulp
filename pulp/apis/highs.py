@@ -314,7 +314,7 @@ class HiGHS(LpSolver_API):
         :param str logPath: path to the log file
         :param float timeLimit: maximum time for solver (in seconds)
         :param bool warmStart: if True, the solver will use the current value of variables as a start
-        :param dict solverParams: list of named options to pass directly to the HiGHS solver
+        :param dict solverParams: named options to pass directly to the HiGHS solver (as option=value)
         :param callbacksToActivate: list of callback types to start
         """
         super().__init__(
