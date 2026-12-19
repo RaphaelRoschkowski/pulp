@@ -367,9 +367,15 @@ class HiGHS(LpSolver_API):
         for key, value in self.optionsDict.items():
             if key in ("warmStart", "logPath"):
                 continue
-            # highspy reports an unknown option or a bad value by its status
-            # alone: raise, as other solvers' libraries do
-            status = solverModel.setOptionValue(key, value)
+            # highspy reports an unknown option or a bad value by its status,
+            # the value of an unsupported type by a TypeError: raise for both,
+            # as other solvers' libraries do
+            try:
+                status = solverModel.setOptionValue(key, value)
+            except TypeError as e:
+                raise PulpSolverError(
+                    f"HiGHS: cannot set option {key!r} to {value!r}"
+                ) from e
             if status != highspy_mod.HighsStatus.kOk:
                 raise PulpSolverError(f"HiGHS: cannot set option {key!r} to {value!r}")
 

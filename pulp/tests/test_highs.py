@@ -159,6 +159,9 @@ class HiGHS_PYTest(BaseSolverTest.PuLPTest):
         for solver in (
             solvers.HiGHS(msg=False, not_a_param=1),
             solvers.HiGHS(msg=False, presolve="not_a_value"),
+            solvers.HiGHS(
+                msg=False, solverParams={"primal_feasibility_tolerance": 1e-6}
+            ),
         ):
             with self.subTest(params=solver.optionsDict):
                 with self.assertRaises(PulpSolverError):
